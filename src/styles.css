@@ -1,0 +1,325 @@
+html { background: #e9e1f1; }
+body { margin: 0; }
+
+.jp {
+  --bg: #f8f4eb; --paper: #fffaf2; --text: #282337; --muted: #655e71; --line: #dfd6e6;
+  --accent: #4a2f70; --on-accent: #fffaf6; --soft: #eadff5; --chart: #694696; --ring: #e2d5ef;
+  --macro-a: #6a4998; --macro-b: #9d5c35; --macro-c: #49766b;
+  --edge: 20px; --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  height: 100dvh; min-height: 340px; color: var(--text); background: var(--bg);
+  display: grid; grid-template-rows: calc(62px + env(safe-area-inset-top)) minmax(0, 1fr) auto;
+  width: 100%; max-width: 520px; margin: 0 auto; position: relative;
+  font: 500 14px/1.35 var(--ui); font-variant-numeric: tabular-nums;
+  color-scheme: light; isolation: isolate;
+}
+.jp *, .jp *::before, .jp *::after { box-sizing: border-box; }
+.jp button { color: inherit; cursor: pointer; font: inherit; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.jp button:disabled { cursor: default; opacity: .44; }
+.jp button:focus-visible, .jp textarea:focus-visible { outline: 2px solid var(--chart); outline-offset: 3px; }
+.jp button:not(:disabled):active { filter: brightness(.93); }
+.jp button, .jp textarea { border-radius: 0; }
+.jp h1,.jp h2,.jp p { margin: 0; }
+.jp-top {
+  display: flex; align-items: center; justify-content: space-between; padding: calc(6px + env(safe-area-inset-top)) var(--edge) 0;
+  min-width: 0; background: var(--bg); z-index: 1;
+}
+.jp-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 790; font-size: 16px; letter-spacing: -.035em; white-space: nowrap; }
+.jp-brandmark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; background: var(--accent); color: var(--on-accent); }
+.jp-top-actions { display: flex; align-items: center; gap: 8px; }
+.jp-sample-mode {
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  min-height: 44px; padding: 0 9px; border: 0; background: transparent; color: var(--chart)!important;
+  font-size: 12px!important; font-weight: 720!important; border-radius: 10px!important;
+}
+.jp-icon-button {
+  min-width: 44px!important; height: 44px; display: grid; place-items: center;
+  background: transparent; border: 1px solid var(--line); border-radius: 14px!important;
+}
+.jp-main { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 8px var(--edge) 16px; min-width: 0; }
+.jp-dayhead { display: flex; align-items: end; justify-content: space-between; margin: 0 0 14px; gap: 8px; }
+.jp-dayhead p { font-size: 12px; color: var(--muted); font-weight: 650; }
+.jp-dayhead h1 { font-weight: 810; font-size: clamp(30px,10vw,41px); line-height: 1.02; letter-spacing: -.059em; margin-top: 2px; }
+.jp-date { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 14px; white-space: nowrap; }
+.jp-date span { font-size: 12px; font-weight: 700; padding: 0 2px; }
+.jp-date button { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 0; }
+.jp-balance { border-radius: 22px; padding: 14px 15px 15px; }
+.jp-balance__top { display: flex; align-items: center; justify-content: space-between; column-gap: 8px; }
+.jp-balance p,.jp-training-summary p { color: var(--muted); font-size: 12px; font-weight: 650; }
+.jp-balance__big {
+  font-size: clamp(28px, 9vw, 37px); font-weight: 800; line-height: 1.04;
+  letter-spacing: -.058em; white-space: nowrap; margin-top: 2px;
+}
+.jp-balance__big span { color: var(--muted); font-weight: 650; font-size: 13px; letter-spacing: -.02em; }
+.jp-balance__remaining { line-height: 1.16; color: var(--muted); font-size: 12px; font-weight: 600; }
+.jp-balance__remaining b { color: var(--text); }
+.jp-macros { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+.jp-macro { min-width: 0; line-height: 1.21; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.jp-macro__label { margin-bottom: 3px; font-size: 11px; font-weight: 680; }
+.jp-macro__value { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.jp-macro strong { color: var(--text); font-size: 16px; font-weight: 800; }
+.jp-macro__line { height: 3px; margin-top: 6px; overflow: hidden; background: var(--ring); border-radius: 5px; }
+.jp-macro__line i,.jp-meter i { display: block; height: 100%; border-radius: 5px; background: var(--macro-a); }
+.jp-macro:nth-child(2) i { background: var(--macro-b); }
+.jp-macro:nth-child(3) i { background: var(--macro-c); }
+.jp-balance .jp-balance-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 12px; margin-top: 8px;
+  font-size: 11px;
+}
+.jp-chart { margin-top: 14px; padding: 11px 13px 5px; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); }
+.jp-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; }
+.jp-section-head h2 { color: var(--text); font-size: 16px; line-height: 1.2; font-weight: 780; letter-spacing: -.035em; }
+.jp-section-head > span { color: var(--muted); font-size: 11px; font-weight: 650; white-space: nowrap; }
+.jp-plot { position: relative; margin-top: 5px; }
+.jp-chart-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); position: relative; }
+.jp-chart-days button {
+  display: flex; flex-direction: column; align-items: center; justify-content: end; border: 0; background: none; padding: 0 0 3px;
+  height: 62px; min-width: 0; border-radius: 7px; gap: 4px; color: var(--muted); font-size: 10px; font-weight: 650;
+}
+.jp-chart-days button[aria-pressed=true] { font-weight: 850; color: var(--text); }
+.jp-chart-days i { width: clamp(11px, 4vw, 18px); display: block; border-radius: 4px 4px 2px 2px; background: var(--ring); }
+.jp-chart-days button[aria-pressed=true] i { background: var(--chart); }
+.jp-chart-days button i.jp-chart-mark--empty { background: var(--line); }
+.jp-chart-days button[aria-pressed=true] i.jp-chart-mark--empty { background: var(--chart); }
+.jp-chart-days button i.jp-chart-mark--partial { background: repeating-linear-gradient(135deg, var(--chart), var(--chart) 2px, var(--ring) 2px, var(--ring) 4px); }
+.jp-chart-days--line button { height: 81px; }
+.jp-line-chart { position: absolute; inset: 0 0 auto; width: 100%; height: 61px; pointer-events: none; overflow: visible; }
+.jp-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.jp-trend { fill: none; stroke: var(--chart); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.jp-point { fill: var(--paper); stroke: var(--chart); stroke-width: 1.5; }
+.jp-point--current { fill: var(--chart); stroke: var(--paper); stroke-width: 1.4; }
+.jp-records { margin-top: 16px; }
+.jp-records > .jp-section-head { margin-bottom: 8px; }
+.jp-list,.jp-photo-list { display: grid; gap: 6px; }
+.jp-entry {
+  width: 100%; text-align: left; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 4px 0;
+  border: 0; background: transparent; color: var(--text); position: relative; border-radius: 12px!important;
+}
+.jp-entry > img,.jp-entry__badge {
+  flex: 0 0 48px; display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 11px; object-fit: cover; background: var(--soft); color: var(--chart);
+}
+.jp-entry > svg { flex: 0 0 17px; color: var(--muted); }
+.jp-entry__text { display: grid; flex: 1; min-width: 0; gap: 1px; }
+.jp-entry__text strong { font-size: 13px; font-weight: 780; line-height: 1.15; overflow-wrap:anywhere; }
+.jp-entry__meta, .jp-entry__details { color: var(--muted); font-size: 11px; }
+.jp-entry__details { font-weight: 680; }
+.jp-empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
+.jp-empty-card {
+  display: flex; align-items: start; gap: 12px; padding: 13px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+}
+.jp-empty-card strong { font-weight: 770; }
+.jp-empty-card p { color: var(--muted); margin: 3px 0 0; font-size: 13px; }
+.jp-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0;
+  border: 0; background: transparent; color: var(--chart)!important; font-weight: 760!important;
+}
+.jp-training-summary {
+  background: var(--soft); padding: 16px; display: flex; align-items: center; justify-content: space-between;
+  border-radius: 18px; gap: 12px;
+}
+.jp-training-summary strong { font-size: 38px; line-height: 1.04; font-weight: 790; letter-spacing: -.065em; }
+.jp-training-summary span { color: var(--muted); font-size: 12px; font-weight: 660; }
+.jp-training-summary > div:nth-child(2) { display: grid; justify-items: end; gap: 4px; }
+.jp-bottom {
+  background: var(--bg); padding: 8px var(--edge) max(6px,env(safe-area-inset-bottom)); border-top: 1px solid var(--line);
+  z-index: 2; display: grid; gap: 4px;
+}
+.jp-add {
+  border: 0; background: var(--accent); color: var(--on-accent)!important; border-radius: 15px!important;
+  padding: 0 14px; width: 100%; height: 47px; display: grid; grid-template-columns: 21px 1fr 21px; gap: 9px;
+  place-items: center; font-size: 14px!important; letter-spacing: -.014em; font-weight: 750!important;
+}
+.jp-add > svg:last-child { opacity: .82; }
+.jp-food-actions { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 47px; gap: 7px; }
+.jp-food-actions .jp-icon-button { height: 47px; }
+.jp-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.jp-nav button {
+  min-height: 44px; gap: 6px; display: flex; justify-content: center; align-items: center;
+  background: transparent; border: 0; color: var(--muted); border-radius: 11px;
+  font-size: 11px; font-weight: 650; padding: 0 2px;
+}
+.jp-nav button[aria-current] { color: var(--chart); font-weight: 810; }
+.jp-nav button:nth-child(2) { color: var(--accent); }
+.jp-toast {
+  position: absolute; bottom: 119px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  border-radius: 11px; padding: 9px 14px; display: flex; align-items: center; gap: 7px;
+  background: var(--text); color: var(--bg); z-index: 3; font-weight: 700;
+}
+.jp-dialog {
+  position: fixed; inset: auto 0 max(0px, env(safe-area-inset-bottom)); box-sizing: border-box;
+  width: min(100%, 520px); max-width: 100%; max-height: min(82dvh,680px); margin: 0 auto; border: 1px solid var(--line);
+  border-radius: 26px 26px 0 0; padding: 10px 19px 22px; overflow: auto; background: var(--paper); color: var(--text);
+  scroll-padding: 68px 0 64px;
+}
+.jp-dialog::backdrop { background: #15112596; }
+.jp-dialog__header {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; gap: 12px; justify-content: space-between; align-items: center;
+  padding: 4px 0 8px; margin-bottom: 8px;
+}
+.jp-dialog__header h2 { font-size: 24px; line-height: 1.09; font-weight: 790; letter-spacing: -.04em; }
+.jp-form { display: grid; gap: 9px; }
+.jp-form > .jp-add { position: sticky; bottom: 0; box-shadow: 0 0 0 4px var(--paper); }
+.jp-form label { font-size: 13px; font-weight: 750; }
+.jp-form input:not([type=file]):not([type=checkbox]), .jp-form select, .jp-form textarea {
+  display: block; width: 100%; margin: 0; padding: 11px; font: 500 16px/1.45 var(--ui); border: 1px solid var(--line);
+  min-width: 0; border-radius: 13px; background: var(--bg); color: var(--text);
+}
+.jp-form textarea { resize: vertical; }
+.jp-form input:focus-visible,.jp-form select:focus-visible { outline: 2px solid var(--chart); outline-offset: 2px; }
+.jp-form textarea::placeholder { color: var(--muted); }
+.jp-form p,.jp-detail p { color: var(--muted); font-size: 13px; }
+.jp-form p.jp-error,.jp p.jp-error { color: #9e303c; font-weight: 700; }
+.jp-field { display: grid; gap: 4px; min-width: 0; }
+.jp-check { display: flex; align-items: center; min-height: 44px; gap: 9px; }
+.jp-check input { accent-color: var(--accent); inline-size: 18px; block-size: 18px; margin: 0; flex: 0 0 auto; }
+.jp-fields-pair,.jp-form__nutrition { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.jp-form__nutrition { min-width: 0; padding: 8px; margin: 4px 0 0; border: 1px solid var(--line); border-radius: 13px; }
+.jp-form__nutrition legend { padding: 0 4px; font-weight: 750; }
+.jp-edit-extra { background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 0 9px; }
+.jp-edit-extra summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-weight: 730; }
+.jp-edit-extra label { margin-bottom: 8px; }
+.jp-wide { grid-column: 1 / -1; }
+.jp-photo-button {
+  display: flex; align-items: center; gap: 9px; min-height: 44px; color: var(--text); padding: 0 11px; background: var(--soft);
+  border: 0; border-radius: 13px!important; justify-content: center;
+}
+.jp-form-image, .jp-detail img { display: block; width: 100%; height: min(24dvh,190px); object-fit: cover; border-radius: 13px; }
+.jp-detail__meta { margin: 10px 0 5px; font-weight: 760; }
+.jp-detail { margin-bottom: 15px; }
+.jp-detail-actions { display: grid; gap: 7px; }
+.jp-sheets-message { display: grid; gap: 5px; padding: 10px; border-radius: 13px; background: var(--soft); }
+.jp-sheet-actions { display: grid; gap: 5px; }
+.jp-sheets .jp-edit-extra p { margin: 0 0 8px; }
+.jp-detail__source { margin-top: 7px!important; }
+.jp-detail__source a { margin-left: 8px; color: var(--chart); }
+.jp-detail p.jp-detail__value { color: var(--text); font-size: 23px; font-weight: 760; }
+.jp-detail__notes { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 9px!important; }
+.jp-food-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin: 12px 0 0; }
+.jp-food-details > div { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 6px 8px; }
+.jp-food-details dt { color: var(--muted); font-size: 12px; }
+.jp-food-details dd { margin: 2px 0 0; font-weight: 750; }
+.jp-exercises { display: grid; gap: 6px; margin-top: 14px; }
+.jp-exercises h3,.jp-repeat-list h3 { font-size: 14px; margin: 0 0 4px; }
+.jp-exercises article { border: 1px solid var(--line); border-radius: 11px; padding: 8px; background: var(--bg); }
+.jp-exercises article p { margin-top: 3px; }
+.jp-exercise-progress { margin-top: 7px; color: var(--accent); }
+.jp-exercise-progress summary { cursor: pointer; min-height: 38px; padding: 8px 0; font-weight: 730; }
+.jp-exercise-progress ul { list-style: none; margin: 0; padding: 0; }
+.jp-exercise-progress li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 6px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.jp-back { display: flex; gap: 5px; align-items: center; min-height: 44px; text-align: left; padding: 4px; background: none; border: 0; }
+.jp-repeat-list { display: grid; gap: 6px; margin: 5px 0; }
+.jp-repeat-card { border: 1px solid var(--line); border-radius: 13px; background: var(--bg); }
+.jp-repeat-item {
+  width: 100%; min-height: 54px; display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px!important;
+}
+.jp-repeat-card .jp-repeat-item { border: 0; }
+.jp-repeat-item span { display: grid; flex: 1; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.jp-repeat-item small { color: var(--muted); font-size: 12px; }
+.jp-lookup-source { display: grid; gap: 4px; overflow-wrap: anywhere; padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--soft); }
+.jp-lookup-source h3 { margin: 0; font-size: 17px; }
+.jp-lookup-source a { width: fit-content; padding: 9px 0; color: var(--accent); font-weight: 690; }
+.jp-lookup-values { margin: 0; }
+.jp-quick-start { color: var(--accent); font-weight: 760!important; }
+.jp-quick .jp-form-image { object-fit: contain; background: var(--bg); }
+.jp-quick--photo .jp-form-image { height: auto; max-height: min(38dvh,320px); }
+.jp-replace-photo { color: var(--muted)!important; width: fit-content; }
+.jp-entry-saved { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; color: var(--accent)!important; font-weight: 700; }
+.jp-quick-result { padding: 11px; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; }
+.jp-quick-result h3 { margin: 0; font-size: 16px; }
+.jp-quick-manual { color: var(--muted)!important; justify-content: center; }
+.jp-chat { display: grid; gap: 10px; }
+.jp-chat-date,.jp-chat-pending { color: var(--muted); font-size: 13px; }
+.jp-chat-log { display: grid; gap: 9px; align-content: start; overflow: auto; max-height: min(44dvh,360px); overscroll-behavior: contain; }
+.jp-chat-log:empty { display: none; }
+.jp-chat-message { justify-self: start; max-width: 95%; border: 1px solid var(--line); background: var(--bg); border-radius: 15px 15px 15px 5px; padding: 10px 12px; }
+.jp-chat-message--user { justify-self: end; background: var(--soft); border-color: var(--soft); border-radius: 15px 15px 5px 15px; }
+.jp-chat-message p { font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.jp-chat-message a { display: block; width: fit-content; max-width: 100%; color: var(--accent); margin-top: 6px; font-size: 12px; overflow-wrap: anywhere; }
+.jp-chat-prompts { display: flex; flex-wrap: wrap; gap: 5px; }
+.jp-chat-prompts button { border: 1px solid var(--line); background: var(--bg); border-radius: 12px!important; padding: 8px 10px; min-height: 40px; }
+.jp-chat-form textarea { resize: none; }
+.jp-chat-form .jp-form-image { max-height: 140px; }
+.jp-chat-actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: stretch; }
+.jp-chart-note { color: var(--muted); font-size: 11px; padding: 4px 0; }
+.jp-chart-days button[data-missing=true]:not([aria-pressed=true]) span { opacity: .56; }
+.jp-chart-days button[data-ongoing=true] span { border-bottom: 1px dashed currentColor; }
+.jp-repeat-label { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+.jp-portions { display: flex; gap: 5px; flex-wrap: wrap; padding: 0 8px 7px; }
+.jp-portions button { min-height: 44px; border: 0; background: var(--soft); padding: 0 10px; border-radius: 8px; }
+.jp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Фото еды задаёт композицию, сводка остаётся компактной. */
+.jp-balance { background: var(--soft); }
+.jp-balance__remaining {
+  display: grid; gap: 3px; text-align: right; padding-left: 8px; border-left: 1px solid #cfbfe0;
+}
+.jp-photo-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.jp-entry { min-height: 63px; padding: 5px; background: var(--paper); border: 1px solid var(--line); }
+.jp-entry:not(.jp-entry--hero) > svg,.jp-entry:not(.jp-entry--hero) .jp-entry__meta span { display: none; }
+.jp-entry--hero {
+  grid-column: 1 / -1; min-height: 150px; align-items: end; padding: 11px 12px; isolation: isolate;
+  overflow: hidden; background: #504332; border: 0; border-radius: 18px!important;
+}
+.jp-entry--hero > img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-position: 50% 46%; }
+.jp-entry--hero::after { content: ""; inset: 0; z-index: -1; position: absolute; background: linear-gradient(180deg, transparent 15%, #1110140f 34%, #15101bd9 100%); }
+.jp-entry--hero .jp-entry__meta,.jp-entry--hero .jp-entry__details,.jp-entry--hero > svg,.jp-entry--hero strong { color: #fffaf4; }
+.jp-entry--hero .jp-entry__text strong { font-size: 21px; letter-spacing: -.04em; }
+.jp-entry--hero .jp-entry__details { font-size: 11px; }
+.jp-chart { margin-top: 13px; }
+
+@media (max-width:365px) {
+  .jp { --edge: 13px; }
+  .jp-date button { width: 38px; }
+  .jp-entry:not(.jp-entry--hero) img { width: 36px; flex-basis: 36px; height: 42px; }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .jp { grid-template-rows: calc(52px + env(safe-area-inset-top)) minmax(0, 1fr) auto; }
+  .jp-bottom { grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; }
+}
+
+/* Единый чат — основной экран. Дневник открывается отдельно для просмотра. */
+.jp [hidden] { display: none!important; }
+.jp { grid-template-rows: calc(62px + env(safe-area-inset-top)) minmax(0, 1fr); max-width: 760px; }
+.jp-chat-screen { min-height: 0; min-width: 0; }
+.jp-view-button { display: flex; align-items: center; gap: 7px; border: 0; background: transparent; min-height: 44px; padding: 0 8px; font-weight: 700!important; }
+.jp-conversation { height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.jp-conversation-log { min-height: 0; overflow-y: auto; padding: 16px var(--edge) 24px; display: flex; flex-direction: column; gap: 22px; overscroll-behavior: contain; }
+.jp-conversation .jp-chat-message { flex-shrink: 0; align-self: flex-start; max-width: 94%; }
+.jp-conversation .jp-chat-message--user { align-self: flex-end; background: var(--soft); }
+.jp-conversation .jp-chat-message--assistant { background: transparent; border: 0; padding: 0 4px; }
+.jp-conversation .jp-chat-message p { font-size: 16px; line-height: 1.6; }
+.jp-conversation-welcome { margin: auto 0; padding: 28px 12px; text-align: center; display: grid; justify-items: center; gap: 16px; }
+.jp-conversation-welcome .jp-brandmark { width: 52px; height: 52px; border-radius: 18px; }
+.jp-conversation-welcome h1 { font-size: clamp(25px, 6vw, 34px); line-height: 1.15; letter-spacing: -.04em; }
+.jp-conversation-welcome p { max-width: 370px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.jp-composer-area { padding: 0 var(--edge) max(12px, env(safe-area-inset-bottom)); display: grid; gap: 8px; background: var(--bg); }
+.jp-composer { border: 1px solid var(--line); border-radius: 24px; background: var(--paper); padding: 12px; min-width: 0; }
+.jp-composer textarea { display: block; width: 100%; min-height: 54px; max-height: 30dvh; padding: 4px 4px 8px; border: 0; background: transparent; color: var(--text); font: 400 16px/1.5 var(--ui); resize: vertical; border-radius: 6px; }
+.jp-composer textarea::placeholder { color: var(--muted); }
+.jp-composer-actions { display: flex; align-items: center; gap: 12px; }
+.jp-composer-actions span { flex: 1; color: var(--muted); font-size: 12px; }
+.jp-composer .jp-icon-button { border: 0; border-radius: 50%!important; background: var(--bg); }
+.jp-send { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border: 0; border-radius: 50%!important; background: var(--accent); color: var(--on-accent)!important; }
+.jp-today-total { text-align: center; color: var(--muted); font-size: 12px; }
+.jp-message-photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin-bottom: 8px; max-width: 340px; }
+.jp-message-photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.jp-message-photos img:only-child { grid-column: 1 / -1; max-height: 320px; aspect-ratio: auto; }
+.jp-composer-photos { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 10px; }
+.jp-composer-photos > div { flex: 0 0 82px; height: 82px; position: relative; }
+.jp-composer-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.jp-composer-photos button { position: absolute; right: -4px; top: -4px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--paper); }
+.jp-saved-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.jp-saved-links .jp-link { gap: 6px; font-size: 12px; }
+.jp-message-error { display: grid; gap: 8px; margin-top: 10px; }
+.jp-conversation .jp-message-error p { color: #9e303c; font-size: 14px; }
+.jp-conversation .jp-chat-pending { font-size: 13px!important; color: var(--muted); margin-top: 8px; }
+.jp-journal-tabs { display: flex; align-items: center; gap: 8px; padding-bottom: 16px; }
+.jp-journal-tabs button:not(.jp-icon-button) { min-height: 44px; padding: 8px 12px; border: 0; border-radius: 14px; background: transparent; }
+.jp-journal-tabs button[aria-pressed=true] { background: var(--soft); font-weight: 750; }
+.jp-journal-tabs .jp-icon-button { margin-left: auto; }
+@media (max-height:540px) and (orientation:landscape) { .jp { grid-template-rows: calc(52px + env(safe-area-inset-top)) minmax(0,1fr); } .jp-composer textarea { min-height: 30px; } }
+.jp-detail-photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.jp-detail-photos img:only-child { grid-column: 1 / -1; }
