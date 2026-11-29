@@ -1,0 +1,16 @@
+*
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!tsconfig.json
+!public/
+!public/**
+!src/
+!src/**
+!scripts/
+!scripts/build-sw.mjs
+!server/
+!server/**
+server/**/__pycache__/
+server/**/*.test.mjs

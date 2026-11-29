@@ -1,0 +1,27 @@
+{
+  "name": "moy-put",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "start": "node server/start.mjs",
+    "test": "node --test server/*.test.mjs",
+    "build": "npm run check && vite build && node scripts/build-sw.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/rus": "1.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "6.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.8.3",
+    "vite": "6.4.6"
+  }
+}
