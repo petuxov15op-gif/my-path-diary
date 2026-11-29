@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Мой путь",
+  "short_name": "Мой путь",
+  "lang": "ru",
+  "description": "Личный дневник питания, тренировок и веса",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f4eb",
+  "theme_color": "#f8f4eb",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
